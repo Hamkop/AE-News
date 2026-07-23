@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>أنمي رادار 📡 — مواعيد الأنمي الرسمية بدقة الثانية</title>
+<meta name="description" content="جدول مباشر لمواعيد نزول الأنمي من مصادر رسمية (AniList + MyAnimeList) — يتحدث تلقائياً فور الإعلان عن أي أنمي جديد، بعدّادات تنازلية دقيقة بالثانية."/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/cairo@latest/arabic-400-normal.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/cairo@latest/arabic-600-normal.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/cairo@latest/arabic-700-normal.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/cairo@latest/arabic-800-normal.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/cairo@latest/arabic-900-normal.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/cairo@latest/latin-400-normal.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/cairo@latest/latin-700-normal.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/cairo@latest/latin-900-normal.css"/>
+<style>
+:root{
+  --bg:#04050c; --bg2:#090b18;
+  --glass:rgba(255,255,255,.045); --glass2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.17);
+  --txt:#f2f4ff; --mut:#98a0bd; --mut2:#5f6784;
+  --rose:#ff3b6b; --amber:#ffb02e; --cyan:#2dd4ff; --violet:#8b5cf6; --green:#2fe6a8;
+  --g-rose:linear-gradient(135deg,#ff3b6b,#ff7a3d);
+  --g-cool:linear-gradient(135deg,#2dd4ff,#8b5cf6);
+  --g-gold:linear-gradient(135deg,#ffd166,#ff7a3d);
+  --r:20px;
+  --glow-rose:0 18px 50px -18px rgba(255,59,107,.55);
+  --glow-cool:0 18px 50px -18px rgba(45,212,255,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(255,59,107,.4);color:#fff}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1340px;margin:0 auto;padding:0 22px}
+
+/* ===== cinematic background ===== */
+.aurora{position:fixed;inset:0;z-index:-3;background:
+  radial-gradient(1100px 520px at 85% -8%,rgba(255,59,107,.17),transparent 60%),
+  radial-gradient(900px 520px at 8% 4%,rgba(45,212,255,.13),transparent 60%),
+  radial-gradient(1100px 700px at 50% 115%,rgba(139,92,246,.16),transparent 62%),var(--bg)}
+.blob{position:fixed;border-radius:50%;filter:blur(110px);z-index:-2;opacity:.4;animation:drift 22s ease-in-out infinite}
+.b1{width:460px;height:460px;background:#ff3b6b;top:-140px;left:-100px}
+.b2{width:420px;height:420px;background:#2dd4ff;top:-120px;right:-120px;animation-delay:-7s}
+.b3{width:380px;height:380px;background:#8b5cf6;bottom:-140px;left:32%;animation-delay:-14s;opacity:.3}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(46px,-36px) scale(1.12)}}
+.gridfx{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 62% at 50% 0%,#000 25%,transparent 82%);mask-image:radial-gradient(ellipse 90% 62% at 50% 0%,#000 25%,transparent 82%)}
+.noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ===== header ===== */
+header{position:sticky;top:0;z-index:60;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  background:rgba(4,5,12,.7);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:20px}
+.logo{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--g-rose);box-shadow:var(--glow-rose);flex:0 0 auto}
+.logo svg{width:25px;height:25px}
+.brand small{display:block;font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.2px}
+nav.links{display:flex;gap:4px;margin-inline-start:8px}
+nav.links a{padding:9px 14px;border-radius:11px;color:var(--mut);font-weight:700;font-size:14px;transition:.2s}
+nav.links a:hover{color:#fff;background:var(--glass2)}
+.nav-side{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+.live-pill{display:flex;align-items:center;gap:9px;padding:8px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--mut)}
+.live-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(47,230,168,.6);animation:pulse 1.8s infinite}
+.live-pill b{color:#fff;font-variant-numeric:tabular-nums;direction:ltr}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,230,168,.55)}70%{box-shadow:0 0 0 9px rgba(47,230,168,0)}100%{box-shadow:0 0 0 0 rgba(47,230,168,0)}}
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:#fff;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.icon-btn:hover{border-color:var(--cyan);box-shadow:var(--glow-cool)}
+.icon-btn svg{width:19px;height:19px;transition:transform .6s}
+.icon-btn.spin svg{animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.menu-btn{display:none}
+
+/* ===== error bar ===== */
+.errbar{display:none;position:sticky;top:72px;z-index:55;background:rgba(120,20,40,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.15);color:#ffe3ea;font-size:13.5px;font-weight:700}
+.errbar.show{display:block}
+.errbar .wrap{display:flex;align-items:center;gap:12px;min-height:46px;flex-wrap:wrap}
+.errbar button{background:#fff;color:#8a1330;border:0;border-radius:9px;padding:6px 14px;font-weight:800;font-family:inherit;cursor:pointer}
+
+/* ===== hero ===== */
+.hero{padding:58px 0 26px}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:36px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;background:var(--glass2);border:1px solid var(--line2);font-size:13px;font-weight:800;color:var(--cyan)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{font-size:clamp(34px,5.2vw,60px);font-weight:900;line-height:1.14;margin:18px 0 14px}
+.hero h1 .g1{background:var(--g-rose);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .g2{background:var(--g-cool);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:16.5px;max-width:580px;margin-bottom:26px}
+.lead b{color:#fff}
+.hstats{display:flex;gap:12px;flex-wrap:wrap}
+.hstat{flex:1;min-width:118px;background:var(--glass);border:1px solid var(--line);border-radius:15px;padding:14px 16px;transition:.25s}
+.hstat:hover{border-color:var(--line2);transform:translateY(-3px)}
+.hstat .n{font-size:26px;font-weight:900;background:var(--g-cool);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.hstat .l{font-size:12px;color:var(--mut);font-weight:700}
+
+/* hero countdown card */
+.hcard{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 80px -30px rgba(0,0,0,.9);min-height:400px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.hcard .bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center 22%;transform:scale(1.06);animation:slow 26s ease-in-out infinite alternate}
+@keyframes slow{to{transform:scale(1.16)}}
+.hcard .scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,5,12,.3) 0%,rgba(4,5,12,.55) 42%,rgba(4,5,12,.97) 100%)}
+.hcard .in{padding:26px}
+.htag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:900;color:#fff;background:var(--g-rose);padding:6px 14px;border-radius:999px;box-shadow:var(--glow-rose)}
+.hcard h3{font-size:clamp(22px,2.6vw,29px);font-weight:900;line-height:1.3;margin-top:13px}
+.hcard .hjp{color:#c9cede;font-size:13px;font-weight:600;opacity:.8}
+.hwhen{color:#ffd9e2;font-weight:800;font-size:14px;margin-top:5px}
+.cdboxes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.cdb{background:rgba(0,0,0,.5);border:1px solid var(--line2);border-radius:15px;padding:13px 4px 10px;text-align:center;backdrop-filter:blur(8px)}
+.cdb .v{font-size:clamp(22px,3.6vw,33px);font-weight:900;font-variant-numeric:tabular-nums;direction:ltr;letter-spacing:1px;color:#fff}
+.cdb .k{font-size:11px;color:var(--mut);font-weight:800;margin-top:1px}
+.hnext{margin-top:14px;font-size:13px;font-weight:800;color:var(--amber);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hnext b{direction:ltr;font-variant-numeric:tabular-nums;color:#fff;background:rgba(255,176,46,.14);border:1px solid rgba(255,176,46,.35);border-radius:9px;padding:3px 10px}
+.hlink{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:13px;font-weight:800;color:var(--cyan);background:rgba(45,212,255,.09);border:1px solid rgba(45,212,255,.25);padding:7px 14px;border-radius:11px;transition:.2s}
+.hlink:hover{background:rgba(45,212,255,.2);color:#fff}
+
+/* ===== controls ===== */
+.controls{display:flex;gap:13px;align-items:center;flex-wrap:wrap;margin:36px 0 6px;background:var(--glass);border:1px solid var(--line);border-radius:17px;padding:13px}
+.search{flex:1;min-width:230px;position:relative}
+.search input{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:13px;padding:13px 46px 13px 16px;color:#fff;font-family:inherit;font-size:15px;outline:none;transition:.2s}
+.search input:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(45,212,255,.15)}
+.search svg{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:10px 17px;border-radius:999px;border:1px solid var(--line2);background:var(--bg2);color:var(--mut);font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;transition:.2s;white-space:nowrap}
+.chip:hover{color:#fff;border-color:var(--cyan)}
+.chip.on{color:#fff;background:var(--g-cool);border-color:transparent;box-shadow:var(--glow-cool)}
+
+/* ===== sections ===== */
+.section{padding:46px 0 6px;scroll-margin-top:96px}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.shead h2{font-size:clamp(23px,3.2vw,32px);font-weight:900;display:flex;align-items:center;gap:12px}
+.shead h2 .bar{width:6px;height:30px;border-radius:6px;background:var(--g-rose);flex:0 0 auto}
+.shead p{color:var(--mut);font-size:14px;max-width:640px;margin-top:5px}
+.scount{font-size:13px;font-weight:800;color:var(--cyan);background:var(--glass2);border:1px solid var(--line);padding:7px 14px;border-radius:999px;white-space:nowrap}
+
+/* track (horizontal) */
+.track{display:flex;gap:18px;overflow-x:auto;padding:6px 4px 22px;scroll-snap-type:x proximity}
+.track::-webkit-scrollbar{height:9px}
+.track::-webkit-scrollbar-thumb{background:var(--line2);border-radius:8px}
+.track .card{flex:0 0 292px;scroll-snap-align:start}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:19px}
+
+/* ===== card ===== */
+.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,box-shadow .3s;opacity:0;transform:translateY(24px)}
+.card.show{opacity:1;transform:none}
+.card:hover{transform:translateY(-7px);border-color:rgba(255,255,255,.28);box-shadow:0 26px 60px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.05)}
+.card.hide{display:none!important}
+.poster{position:relative;aspect-ratio:2/3;overflow:hidden;background:linear-gradient(150deg,#171a2e,#0a0c1c);display:block}
+.poster img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .poster img{transform:scale(1.07)}
+.poster.noimg::after{content:'🎬';position:absolute;inset:0;display:grid;place-items:center;font-size:64px;opacity:.5}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,5,12,.12) 0%,transparent 30%,transparent 52%,rgba(4,5,12,.94) 100%)}
+.b-type{position:absolute;top:11px;inset-inline-start:11px;font-size:11px;font-weight:900;padding:5px 11px;border-radius:999px;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);letter-spacing:.4px;z-index:2}
+.t-TV{background:rgba(45,212,255,.22);color:#c9f3ff}
+.t-MOVIE{background:rgba(139,92,246,.28);color:#e4d4ff}
+.t-ONA{background:rgba(255,176,46,.22);color:#ffe7bb}
+.t-OVA{background:rgba(255,105,180,.22);color:#ffd6ec}
+.t-SPECIAL,.t-TV_SHORT{background:rgba(255,255,255,.14);color:#e2e6f2}
+.b-score{position:absolute;top:11px;inset-inline-end:11px;font-size:12px;font-weight:900;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);color:var(--amber);backdrop-filter:blur(8px);direction:ltr;z-index:2}
+.b-status{position:absolute;bottom:56px;inset-inline-start:11px;font-size:11px;font-weight:900;padding:5px 11px;border-radius:999px;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);display:inline-flex;align-items:center;gap:6px;z-index:2}
+.b-status .d{width:7px;height:7px;border-radius:50%}
+.s-airing{background:rgba(47,230,168,.2);color:#c9ffe9}.s-airing .d{background:var(--green);animation:blink 1.3s infinite}
+.s-upcoming{background:rgba(45,212,255,.2);color:#cdf2ff}.s-upcoming .d{background:var(--cyan)}
+.s-finished{background:rgba(255,255,255,.13);color:#dfe3f0}.s-finished .d{background:var(--mut)}
+.b-new{position:absolute;bottom:56px;inset-inline-end:11px;font-size:11px;font-weight:900;padding:5px 11px;border-radius:999px;background:var(--g-rose);color:#fff;box-shadow:var(--glow-rose);z-index:2;animation:blink 1.6s infinite}
+.pinfo{position:absolute;bottom:0;inset-inline:0;padding:13px 14px;z-index:2}
+.pinfo h3{font-size:16.5px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pinfo .jp{font-size:11.5px;color:var(--mut);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbody{padding:13px 14px 15px;display:flex;flex-direction:column;gap:9px;flex:1}
+.meta{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mut);font-weight:700;flex-wrap:wrap}
+.meta .sep{opacity:.4}
+.cd{display:flex;align-items:center;gap:9px;background:rgba(255,176,46,.08);border:1px solid rgba(255,176,46,.28);border-radius:12px;padding:8px 12px}
+.cd .ic{width:15px;height:15px;color:var(--amber);flex:0 0 auto}
+.cd .lab{font-size:11.5px;font-weight:800;color:var(--amber);line-height:1.3}
+.cd .val{margin-inline-start:auto;font-size:15px;font-weight:900;color:#fff;direction:ltr;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.cd.live{background:rgba(47,230,168,.1);border-color:rgba(47,230,168,.35)}
+.cd.live .lab{color:var(--green)}
+.when{font-size:12px;color:var(--mut);font-weight:700}
+.when b{color:#dfe4f5}
+.genres{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.genres span{font-size:10.5px;font-weight:800;color:var(--mut);background:var(--glass2);border:1px solid var(--line);padding:3px 9px;border-radius:7px}
+
+/* skeleton */
+.sk{border-radius:var(--r);background:var(--glass);border:1px solid var(--line);overflow:hidden}
+.sk .p{aspect-ratio:2/3}
+.sk .b{height:96px}
+.shimmer{position:relative;overflow:hidden}
+.shimmer::after{content:"";position:absolute;inset:0;transform:translateX(100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);animation:sh 1.4s infinite}
+@keyframes sh{to{transform:translateX(-100%)}}
+
+.empty{display:none;text-align:center;color:var(--mut);padding:46px 20px;border:1.5px dashed var(--line2);border-radius:var(--r);font-size:14.5px;font-weight:700}
+.empty.show{display:block}
+.empty .big{font-size:34px;display:block;margin-bottom:8px}
+.noresults{display:none;text-align:center;color:var(--mut);padding:44px;font-size:15px;font-weight:700}
+.noresults.show{display:block}
+
+/* ===== trust ===== */
+.trust{margin:64px 0 26px}
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.tcard{background:var(--glass);border:1px solid var(--line);border-radius:19px;padding:24px;transition:.25s}
+.tcard:hover{transform:translateY(-5px);border-color:var(--line2);box-shadow:0 22px 50px -24px rgba(0,0,0,.8)}
+.tcard .em{font-size:30px}
+.tcard h3{font-size:17px;font-weight:900;margin:10px 0 6px}
+.tcard p{font-size:13.5px;color:var(--mut);font-weight:600}
+.tcard a{color:var(--cyan);font-weight:800}
+.srcrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.srcrow a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:var(--glass2);border:1px solid var(--line);font-size:13px;font-weight:800;color:var(--mut);transition:.2s}
+.srcrow a:hover{color:#fff;border-color:var(--cyan);transform:translateY(-2px)}
+
+footer{border-top:1px solid var(--line);padding:30px 0 54px;text-align:center;color:var(--mut2);font-size:13px;margin-top:20px}
+footer .b2t{font-weight:900;color:var(--txt);font-size:16px;margin-bottom:6px}
+
+/* ===== toasts ===== */
+.toasts{position:fixed;bottom:20px;inset-inline-start:20px;z-index:100;display:flex;flex-direction:column;gap:10px;max-width:min(400px,90vw)}
+.toast{display:flex;align-items:flex-start;gap:11px;background:rgba(10,12,26,.94);backdrop-filter:blur(14px);border:1px solid var(--line2);border-inline-start:4px solid var(--rose);border-radius:14px;padding:13px 16px;font-size:13.5px;font-weight:700;box-shadow:0 20px 50px -18px rgba(0,0,0,.9);animation:tin .45s cubic-bezier(.2,.9,.3,1.2)}
+.toast.ok{border-inline-start-color:var(--green)}
+.toast.info{border-inline-start-color:var(--cyan)}
+.toast .em{font-size:19px;line-height:1.2}
+.toast.out{animation:tout .4s forwards}
+@keyframes tin{from{opacity:0;transform:translateY(24px) scale(.95)}}
+@keyframes tout{to{opacity:0;transform:translateY(14px)}}
+
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  nav.links{display:none}
+  nav.links.open{display:flex;position:absolute;top:72px;inset-inline:0;flex-direction:column;background:rgba(4,5,12,.97);border-bottom:1px solid var(--line);padding:14px 22px;gap:4px}
+  .menu-btn{display:grid}
+  .live-pill span.hidem{display:none}
+}
+@media(max-width:560px){
+  .track .card{flex-basis:76vw}
+  .cdboxes{gap:7px}
+  .cd .val{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="gridfx"></div><div class="noise"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.6 2.6"/><path d="M9 2h6"/></svg></span>
+      <span>أنمي رادار<small>مواعيد رسمية • بدقة الثانية</small></span>
+    </a>
+    <nav class="links" id="navLinks">
+      <a href="#hot">الأكثر انتظاراً</a>
+      <a href="#airing">يعرض الآن</a>
+      <a href="#fall">خريف 2026</a>
+      <a href="#winter">شتاء 2027</a>
+      <a href="#trust">المصادر</a>
+    </nav>
+    <div class="nav-side">
+      <div class="live-pill"><span class="dot"></span><span class="hidem">مباشر •</span> آخر تحديث <b id="lastUpd">--:--:--</b></div>
+      <button class="icon-btn" id="refreshBtn" title="تحديث الآن" aria-label="تحديث">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="errbar" id="errbar"><div class="wrap"><span>⚠️ تعذر الوصول للمصادر الرسمية حالياً — البيانات المعروضة قد تكون غير محدّثة.</span><span id="errCount"></span><button id="retryBtn">إعادة المحاولة</button></div></div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> متصل بمصادر البث الرسمية • يتحدث تلقائياً كل ٣ دقائق</span>
+        <h1>كل مواعيد الأنمي<br><span class="g1">الرسمية</span> في مكان واحد <span class="g2">بالثانية</span></h1>
+        <p class="lead">الموقع مراقب <b>AniList</b> و <b>MyAnimeList</b> على طول — أي أنمي جديد يتعلن عنه <b>بيظهر هنا فوراً</b> مع الملصق الرسمي، موعد النزول المضبوط من جدول البث الياباني، وعدّاد تنازلي شغّال بالثانية. من غير إشاعات.</p>
+        <div class="hstats">
+          <div class="hstat"><div class="n" id="stHot">--</div><div class="l">أنمي الكل مستنيه 🔥</div></div>
+          <div class="hstat"><div class="n" id="stAir">--</div><div class="l">يعرض دلوقتي</div></div>
+          <div class="hstat"><div class="n" id="stFall">--</div><div class="l">موعد خريف 2026</div></div>
+          <div class="hstat"><div class="n" id="stNew">0</div><div class="l">إعلان جديد اليوم</div></div>
+        </div>
+      </div>
+
+      <div class="hcard" id="heroCard">
+        <div class="bg" id="heroBg"></div>
+        <div class="scrim"></div>
+        <div class="in">
+          <span class="htag" id="heroTag">⏳ جارٍ رصد أقرب موعد رسمي…</span>
+          <h3 id="heroTitle">الموعد الكبير القادم</h3>
+          <div class="hjp" id="heroJp"></div>
+          <div class="hwhen" id="heroWhen"></div>
+          <div class="cdboxes" id="heroBoxes">
+            <div class="cdb"><div class="v" id="hb-d">--</div><div class="k">يوم</div></div>
+            <div class="cdb"><div class="v" id="hb-h">--</div><div class="k">ساعة</div></div>
+            <div class="cdb"><div class="v" id="hb-m">--</div><div class="k">دقيقة</div></div>
+            <div class="cdb"><div class="v" id="hb-s">--</div><div class="k">ثانية</div></div>
+          </div>
+          <div class="hnext" id="heroNext" style="display:none">⚡ أقرب عرض فعلياً: <span id="hnTitle"></span> <b id="hnCd">--:--:--:--</b></div>
+          <a class="hlink" id="heroLink" href="#" target="_blank" rel="noopener" style="display:none">🔗 المصدر الرسمي والتفاصيل</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="controls">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" type="text" placeholder="ابحث عن أنمي، استوديو، نوع… (اختصار: /)"/>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip on" data-f="all">الكل</button>
+        <button class="chip" data-f="airing">🟢 يعرض الآن</button>
+        <button class="chip" data-f="upcoming">🔵 قادم</button>
+        <button class="chip" data-f="tv">📺 مسلسلات</button>
+        <button class="chip" data-f="movie">🎬 أفلام</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOST ANTICIPATED -->
+  <section class="section" id="hot">
+    <div class="wrap">
+      <div class="shead">
+        <div>
+          <h2><span class="bar"></span>🔥 الأنميات اللي الكل مستنيها</h2>
+          <p>أكثر الأعمال المنتظرة حسب شعبية الطلب عالمياً — بتترتب تلقائياً، وأي إعلان جديد بينضم لها فوراً.</p>
+        </div>
+        <span class="scount" id="cHot">…</span>
+      </div>
+      <div class="track" id="gHot"></div>
+      <div class="empty" id="eHot"><span class="big">📡</span>الرادار شغّال… أول ما يتعلن عن أعمال منتظرة هتظهر هنا تلقائياً.</div>
+    </div>
+  </section>
+
+  <!-- AIRING NOW -->
+  <section class="section" id="airing">
+    <div class="wrap">
+      <div class="shead">
+        <div>
+          <h2><span class="bar" style="background:var(--g-cool)"></span>🟢 يعرض دلوقتي — عدّاد الحلقة الجاية</h2>
+          <p>كل أنمي شغّال حالياً معاد حسابه من جدول البث الياباني الرسمي، وعدّاد الحلقة القادمة نازل بالثانية.</p>
+        </div>
+        <span class="scount" id="cAir">…</span>
+      </div>
+      <div class="grid" id="gAir"></div>
+      <div class="empty" id="eAir"><span class="big">📡</span>جارٍ جلب قائمة الموسم الحالي من المصادر الرسمية…</div>
+    </div>
+  </section>
+
+  <!-- FALL 2026 -->
+  <section class="section" id="fall">
+    <div class="wrap">
+      <div class="shead">
+        <div>
+          <h2><span class="bar" style="background:var(--g-gold)"></span>🍁 مواعيد خريف 2026 المؤكدة</h2>
+          <p>الموسم الجاي — كل عنوان هنا ليه إعلان رسمي، ولو نزل إعلان جديد النهارده هيظهر هنا حالاً.</p>
+        </div>
+        <span class="scount" id="cFall">…</span>
+      </div>
+      <div class="grid" id="gFall"></div>
+      <div class="empty" id="eFall"><span class="big">📡</span>لسه مفيش إعلانات كافية للموسم ده — الرادار بيراقب وهيضيف أول ما ينزل.</div>
+    </div>
+  </section>
+
+  <!-- WINTER 2027 -->
+  <section class="section" id="winter">
+    <div class="wrap">
+      <div class="shead">
+        <div>
+          <h2><span class="bar" style="background:linear-gradient(135deg,#8b5cf6,#2dd4ff)"></span>❄️ إعلانات شتاء 2027 المبكرة</h2>
+          <p>الأعمال اللي اتأكدت بدري للموسم بعد الجاي — القسم ده بيتملّى أول بأول مع كل إعلان.</p>
+        </div>
+        <span class="scount" id="cWin">…</span>
+      </div>
+      <div class="grid" id="gWin"></div>
+      <div class="empty" id="eWin"><span class="big">📡</span>لسه مفيش إعلانات لشتاء 2027 — الموقع هيرصدها وينزلها هنا فوراً.</div>
+    </div>
+  </section>
+
+  <div class="noresults" id="noRes">🔍 مفيش نتايج مطابقة لبحثك أو الفلتر المختار.</div>
+
+  <!-- TRUST -->
+  <section class="wrap trust" id="trust">
+    <div class="shead">
+      <div>
+        <h2><span class="bar" style="background:linear-gradient(135deg,#2fe6a8,#2dd4ff)"></span>🛡️ ليه المواعيد هنا موثوقة؟</h2>
+      </div>
+    </div>
+    <div class="trust-grid">
+      <div class="tcard"><div class="em">🏛️</div><h3>مصادر رسمية بس</h3><p>البيانات بتتسحب مباشرة من <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a> و <a href="https://myanimelist.net" target="_blank" rel="noopener">MyAnimeList</a> — اللي بياخدوا المواعيد من إعلانات الاستوديوهات وقنوات البث اليابانية نفسها. مفيش أي إشاعات.</p></div>
+      <div class="tcard"><div class="em">📡</div><h3>رصد تلقائي 24/7</h3><p>الموقع بيفحص المصادر كل <b style="color:#fff">٣ دقايق</b>. أي أنمي جديد يتعلن عنه بيتضاف للجدول فوراً مع تنبيه 🆕 — من غير ما تعمل حتى Refresh.</p></div>
+      <div class="tcard"><div class="em">⏱️</div><h3>دقة بالثانية</h3><p>العدّادات محسوبة من مواعيد البث اليابانية الرسمية (JST) ومتحوّلة لتوقيت بلدك — بتعدّ باليوم والساعة والدقيقة <b style="color:#fff">والثانية</b> لحد ما الحلقة تنزل.</p></div>
+    </div>
+    <div class="srcrow">
+      <a href="https://anilist.co" target="_blank" rel="noopener">🔗 AniList — المصدر الأساسي</a>
+      <a href="https://myanimelist.net/anime/season" target="_blank" rel="noopener">🔗 MyAnimeList — المصدر الاحتياطي</a>
+      <a href="https://graphql.anilist.co" target="_blank" rel="noopener">🔗 واجهة البيانات المفتوحة</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="b2t">أنمي رادار 📡</div>
+    <div>جدول مواعيد الأنمي المباشر • البيانات من AniList و MyAnimeList • الملصقات ملكية لأصحابها</div>
+    <div style="margin-top:8px;opacity:.75">ملحوظة: الاستوديوهات ممكن تأجّل مواعيد — ولو ده حصل الموقع بيحدّث نفسه تلقائياً بالموعد الجديد.</div>
+  </div>
+</footer>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* ================= state ================= */
+const S = {
+  items: new Map(),      // key -> item
+  seen: new Set(),       // all keys ever seen
+  ready: false,          // first successful load
+  source: null,
+  refreshing: false,
+  retryTimer: null,
+  newToday: 0,
+  filter: 'all',
+  query: ''
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const escA = s => esc(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const strip = s => String(s??'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+const pad = n => String(n).padStart(2,'0');
+const compact = n => { if(!n) return '—'; if(n>=1e6) return (n/1e6).toFixed(1)+'M'; if(n>=1e3) return Math.round(n/1e3)+'K'; return n; };
+
+const TYPE_AR = {TV:'TV',MOVIE:'فيلم',ONA:'ONA',OVA:'OVA',SPECIAL:'خاص',TV_SHORT:'قصير'};
+const STATUS_AR = {airing:'يعرض الآن',upcoming:'قادم',finished:'منتهي'};
+const WD_AR = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+/* ================= toasts ================= */
+function toast(msg, em='🔔', kind=''){
+  const box = $('toasts');
+  const t = document.createElement('div');
+  t.className = 'toast '+kind;
+  t.innerHTML = '<span class="em">'+em+'</span><span>'+msg+'</span>';
+  box.appendChild(t);
+  while(box.children.length>4) box.firstChild.remove();
+  setTimeout(()=>{ t.classList.add('out'); setTimeout(()=>t.remove(),420); }, 6500);
+}
+
+/* ================= API: AniList (primary) ================= */
+const AL_FIELDS = `id idMal title{romaji english native} coverImage{large extraLarge} bannerImage format episodes status
+  nextAiringEpisode{airingAt episode} startDate{year month day} averageScore popularity
+  studios(isMain:true){nodes{name}} genres description(asHtml:false) siteUrl`;
+
+const AL_QUERY = `query{
+  airing: Page(page:1,perPage:24){media(type:ANIME,status:RELEASING,sort:POPULARITY_DESC,format_not:MUSIC,isAdult:false){${AL_FIELDS}}}
+  fall: Page(page:1,perPage:24){media(type:ANIME,season:FALL,seasonYear:2026,sort:POPULARITY_DESC,format_not:MUSIC,isAdult:false){${AL_FIELDS}}}
+  winter: Page(page:1,perPage:24){media(type:ANIME,season:WINTER,seasonYear:2027,sort:POPULARITY_DESC,format_not:MUSIC,isAdult:false){${AL_FIELDS}}}
+}`;
+
+async function alFetch(){
+  const r = await fetch('https://graphql.anilist.co',{method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({query:AL_QUERY})});
+  if(!r.ok) throw new Error('AniList '+r.status);
+  const j = await r.json();
+  if(!j.data) throw new Error('AniList bad payload');
+  return j.data;
+}
+
+function fromAL(m, bucket){
+  const nae = m.nextAiringEpisode;
+  const nextAt = nae ? nae.airingAt*1000 : null;
+  let status = m.status==='RELEASING' ? 'airing' : m.status==='NOT_YET_RELEASED' ? 'upcoming' : 'finished';
+  let premiere = null;
+  if(status==='upcoming'){
+    if(nextAt) premiere = nextAt;
+    else if(m.startDate && m.startDate.year){
+      premiere = Date.UTC(m.startDate.year, (m.startDate.month||1)-1, m.startDate.day||1, 0,0,0);
+    }
+  }
+  return {
+    key: 'mal'+(m.idMal||0)+'_al'+m.id,
+    title: m.title.english || m.title.romaji || 'بدون عنوان',
+    jp: m.title.native || '',
+    img: m.coverImage && (m.coverImage.extraLarge||m.coverImage.large),
+    banner: m.bannerImage,
+    type: m.format||'TV',
+    eps: m.episodes,
+    status, nextAt, nextEp: nae?nae.episode:null, premiere,
+    score: m.averageScore ? (m.averageScore/10).toFixed(1) : null,
+    pop: m.popularity||0,
+    studio: (m.studios && m.studios.nodes[0] && m.studios.nodes[0].name) || '',
+    genres: (m.genres||[]).slice(0,3),
+    desc: strip(m.description).slice(0,150),
+    url: m.siteUrl,
+    bucket, isNew:false
+  };
+}
+
+/* ================= API: Jikan/MAL (fallback) ================= */
+const DAY = {Sundays:0,Mondays:1,Tuesdays:2,Wednesdays:3,Thursdays:4,Fridays:5,Saturdays:6};
+function jikanNext(b){
+  if(!b || !b.day || !b.time || DAY[b.day]===undefined) return null;
+  const p = b.time.split(':').map(Number);
+  const now = Date.now();
+  const j = new Date(now + 9*36e5);
+  let d = new Date(Date.UTC(j.getUTCFullYear(), j.getUTCMonth(), j.getUTCDate(), p[0]||0, p[1]||0, 0));
+  d.setUTCDate(d.getUTCDate() + (DAY[b.day]-d.getUTCDay()+7)%7);
+  if(d.getTime() <= j.getTime()) d.setUTCDate(d.getUTCDate()+7);
+  return d.getTime() - 9*36e5;
+}
+async function jkFetch(u){
+  const r = await fetch(u);
+  if(!r.ok) throw new Error('Jikan '+r.status);
+  const j = await r.json();
+  if(j.status===504 || !j.data) throw new Error('Jikan 504');
+  return j.data;
+}
+async function jikanFetchAll(){
+  const out = {airing:[],fall:[],winter:[]};
+  const map = [['airing','https://api.jikan.moe/v4/seasons/now?limit=24&sfw=true'],
+               ['fall','https://api.jikan.moe/v4/seasons/2026/fall?limit=24&sfw=true'],
+               ['winter','https://api.jikan.moe/v4/seasons/2027/winter?limit=24&sfw=true']];
+  for(const [k,u] of map){
+    const list = await jkFetch(u);
+    out[k] = list.map(a=>fromJikan(a,k));
+    await new Promise(res=>setTimeout(res,400));
+  }
+  return out;
+}
+function fromJikan(a, bucket){
+  const airedFrom = a.aired && a.aired.from ? new Date(a.aired.from).getTime() : null;
+  const isAir = !!a.airing;
+  let status = isAir ? 'airing' : (a.status==='Not yet aired' ? 'upcoming' : 'finished');
+  const nextAt = isAir ? jikanNext(a.broadcast) : null;
+  let premiere = null;
+  if(status==='upcoming'){
+    premiere = jikanNext(a.broadcast) || (airedFrom && airedFrom>Date.now() ? airedFrom : null);
+  }
+  const t = String(a.type||'TV').toUpperCase();
+  const type = t==='MOVIE'?'MOVIE':t==='ONA'?'ONA':t==='OVA'?'OVA':(t==='SPECIAL'?'SPECIAL':(t==='TV SHORT'?'TV_SHORT':'TV'));
+  return {
+    key:'mal'+a.mal_id,
+    title: a.title_english || a.title,
+    jp: a.title_japanese || '',
+    img: a.images && (a.images.jpg.large_image_url || a.images.jpg.image_url),
+    banner:null, type, eps:a.episodes, status, nextAt, nextEp:null, premiere,
+    score: a.score ? Number(a.score).toFixed(1) : null,
+    pop: a.members||0,
+    studio: (a.studios && a.studios[0] && a.studios[0].name) || '',
+    genres: (a.genres||[]).map(g=>g.name).slice(0,3),
+    desc: strip(a.synopsis).slice(0,150),
+    url: a.url, bucket, isNew:false
+  };
+}
+
+/* ================= merge + new detection ================= */
+function mergeAll(groups){
+  const added = [];
+  const order = ['airing','fall','winter'];
+  for(const b of order){
+    (groups[b]||[]).forEach(it=>{
+      const ex = S.items.get(it.key);
+      if(S.ready && !S.seen.has(it.key)){ it.isNew = true; added.push(it); S.newToday++; }
+      if(ex){ it.isNew = ex.isNew || it.isNew; }
+      S.seen.add(it.key);
+      S.items.set(it.key, it);
+    });
+  }
+  return added;
+}
+const byPop = (a,b)=> b.pop - a.pop;
+function getList(bucket){ return [...S.items.values()].filter(i=>i.bucket===bucket).sort(byPop); }
+function getHot(){
+  const up = [...S.items.values()].filter(i=>i.status==='upcoming' && i.premiere && i.premiere>Date.now());
+  return up.sort(byPop).slice(0,14);
+}
+
+/* ================= rendering ================= */
+const CLOCK_SVG = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+
+function whenLine(it){
+  const ts = it.status==='airing' ? it.nextAt : it.premiere;
+  if(!ts) return '';
+  const d = new Date(ts);
+  const loc = new Intl.DateTimeFormat('ar',{weekday:'long', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'}).format(d);
+  const jst = new Intl.DateTimeFormat('en-GB',{weekday:'short', hour:'2-digit', minute:'2-digit', timeZone:'Asia/Tokyo'}).format(d);
+  return '🗓️ <b>'+loc+'</b> بتوقيتك <span class="sep">•</span> '+jst+' بتوقيت اليابان';
+}
+function cdBlock(it){
+  if(it.status==='airing'){
+    if(it.nextAt) return '<div class="cd" data-ts="'+it.nextAt+'">'+CLOCK_SVG+'<span class="lab">الحلقة '+(it.nextEp||'الجاية')+' خلال</span><b class="val">--:--:--:--</b></div>';
+    return '<div class="cd live">'+CLOCK_SVG+'<span class="lab">الحلقات بتنزل أسبوعياً</span><b class="val">🟢</b></div>';
+  }
+  if(it.status==='upcoming'){
+    if(it.premiere) return '<div class="cd" data-ts="'+it.premiere+'">'+CLOCK_SVG+'<span class="lab">العرض الأول خلال</span><b class="val">--:--:--:--</b></div>';
+    return '<div class="cd">'+CLOCK_SVG+'<span class="lab">مؤكد — الموعد بالظبط قريباً</span><b class="val">⏳</b></div>';
+  }
+  return '<div class="cd live">'+CLOCK_SVG+'<span class="lab">اكتمل العرض — متاح للمشاهدة</span><b class="val">✅</b></div>';
+}
+function cardHTML(it){
+  const search = (it.title+' '+it.jp+' '+it.studio+' '+it.genres.join(' ')+' '+TYPE_AR[it.type]).toLowerCase();
+  const typeCls = 't-'+it.type;
+  return '<article class="card" data-key="'+escA(it.key)+'" data-status="'+it.status+'" data-type="'+it.type+'" data-search="'+escA(search)+'">'
+    +'<a class="poster" href="'+escA(it.url)+'" target="_blank" rel="noopener" title="افتح الصفحة الرسمية">'
+    +'<img loading="lazy" src="'+escA(it.img)+'" alt="'+escA(it.title)+'" onerror="this.closest(\'.poster\').classList.add(\'noimg\');this.style.display=\'none\'"/>'
+    +'<div class="shade"></div>'
+    +'<span class="b-type '+typeCls+'">'+(TYPE_AR[it.type]||it.type)+'</span>'
+    +(it.score?'<span class="b-score">★ '+it.score+'</span>':'')
+    +'<span class="b-status s-'+it.status+'"><span class="d"></span>'+STATUS_AR[it.status]+'</span>'
+    +(it.isNew?'<span class="b-new">🆕 جديد</span>':'')
+    +'<div class="pinfo"><h3>'+esc(it.title)+'</h3><div class="jp">'+esc(it.jp)+'</div></div>'
+    +'</a>'
+    +'<div class="cbody">'
+    +'<div class="meta">'+(it.studio?'🎬 '+esc(it.studio):'')+(it.eps?'<span class="sep">•</span>'+it.eps+' حلقة':'')+'<span class="sep">•</span>👥 '+compact(it.pop)+'</div>'
+    +cdBlock(it)
+    +'<div class="when">'+whenLine(it)+'</div>'
+    +(it.genres.length?'<div class="genres">'+it.genres.map(g=>'<span>'+esc(g)+'</span>').join('')+'</div>':'')
+    +'</div></article>';
+}
+function skeletons(n){ let h=''; for(let i=0;i<n;i++) h+='<div class="sk"><div class="p shimmer"></div><div class="b shimmer"></div></div>'; return h; }
+
+function renderSection(gridId, emptyId, countId, list, skCount){
+  const g = $(gridId);
+  if(!S.ready){ g.innerHTML = skeletons(skCount); return; }
+  g.innerHTML = list.map(cardHTML).join('');
+  $(emptyId).classList.toggle('show', list.length===0);
+  $(countId).textContent = list.length + ' عمل';
+  observeCards(g);
+}
+function renderAll(){
+  const hot = getHot(), air = getList('airing'), fall = getList('fall'), win = getList('winter');
+  renderSection('gHot','eHot','cHot', hot, 8);
+  renderSection('gAir','eAir','cAir', air, 8);
+  renderSection('gFall','eFall','cFall', fall, 8);
+  renderSection('gWin','eWin','cWin', win, 4);
+  $('stHot').textContent = hot.length; $('stAir').textContent = air.length;
+  $('stFall').textContent = fall.length; $('stNew').textContent = S.newToday;
+  renderHero(hot, air);
+  applyFilters();
+}
+
+/* ================= hero ================= */
+let heroTarget = null;
+function renderHero(hot, air){
+  const hero = hot[0] || air.find(i=>i.nextAt) || air[0];
+  if(!hero) return;
+  heroTarget = (hero.status==='upcoming' ? hero.premiere : hero.nextAt) || hero.premiere || null;
+  const bg = hero.banner || hero.img;
+  if(bg) $('heroBg').style.backgroundImage = "url('"+bg.replace(/'/g,"")+"')";
+  $('heroTag').textContent = hero.status==='upcoming' ? '🔥 الموعد الكبير اللي الكل مستنيه' : '🟢 أضخم عرض شغّال حالياً';
+  $('heroTitle').textContent = hero.title;
+  $('heroJp').textContent = hero.jp;
+  $('heroWhen').innerHTML = whenLine(hero) + (hero.studio?' <span style="opacity:.6">• '+esc(hero.studio)+'</span>':'');
+  const link = $('heroLink'); link.href = hero.url; link.style.display = 'inline-flex';
+  // nearest actual broadcast (secondary line)
+  const cands = [...S.items.values()].map(i=>i.status==='airing'?i.nextAt:(i.status==='upcoming'?i.premiere:null)).filter(t=>t&&t>Date.now()).sort((a,b)=>a-b);
+  const near = cands[0];
+  const nearItem = [...S.items.values()].find(i=>(i.status==='airing'?i.nextAt:i.premiere)===near);
+  if(nearItem && nearItem.key!==hero.key){
+    $('heroNext').style.display='flex';
+    $('hnTitle').textContent = nearItem.title;
+    $('heroNext').dataset.ts = near;
+  } else $('heroNext').style.display='none';
+}
+
+/* ================= countdown engine (per second) ================= */
+function fmtMs(ms){
+  const s = Math.floor(ms/1000);
+  const d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60), ss = s%60;
+  return pad(d)+':'+pad(h)+':'+pad(m)+':'+pad(ss);
+}
+setInterval(()=>{
+  // inline card countdowns
+  document.querySelectorAll('.cd[data-ts]').forEach(el=>{
+    const ms = +el.dataset.ts - Date.now();
+    const v = el.querySelector('.val');
+    if(ms<=0){ el.classList.add('live'); el.querySelector('.lab').textContent='نزلت دلوقتي 🔴'; v.textContent='00:00:00:00'; return; }
+    v.textContent = fmtMs(ms);
+  });
+  // hero boxes
+  if(heroTarget){
+    const ms = heroTarget - Date.now();
+    if(ms>0){
+      const s=Math.floor(ms/1000);
+      $('hb-d').textContent=pad(Math.floor(s/86400));
+      $('hb-h').textContent=pad(Math.floor(s%86400/3600));
+      $('hb-m').textContent=pad(Math.floor(s%3600/60));
+      $('hb-s').textContent=pad(s%60);
+    } else { $('hb-d').textContent=$('hb-h').textContent=$('hb-m').textContent=$('hb-s').textContent='00'; }
+  }
+  const hn = $('heroNext');
+  if(hn.style.display!=='none' && hn.dataset.ts){
+    const ms = +hn.dataset.ts - Date.now();
+    $('hnCd').textContent = ms>0 ? fmtMs(ms) : '🔴 الآن';
+  }
+  // header clock
+  $('lastUpd').textContent = new Date().toLocaleTimeString('en-GB');
+}, 1000);
+
+/* ================= reveal animation ================= */
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+},{threshold:.06});
+function observeCards(root){
+  root.querySelectorAll('.card').forEach((c,i)=>{
+    c.style.transition = 'opacity .55s ease '+Math.min(i,10)*50+'ms, transform .55s cubic-bezier(.2,.7,.2,1) '+Math.min(i,10)*50+'ms, border-color .3s, box-shadow .3s';
+    io.observe(c);
+  });
+}
+
+/* ================= filters ================= */
+function applyFilters(){
+  const q = S.query;
+  let vis = 0;
+  document.querySelectorAll('.card').forEach(c=>{
+    const okQ = !q || c.dataset.search.includes(q);
+    let okF = true;
+    if(S.filter==='airing') okF = c.dataset.status==='airing';
+    else if(S.filter==='upcoming') okF = c.dataset.status==='upcoming';
+    else if(S.filter==='tv') okF = c.dataset.type==='TV'||c.dataset.type==='TV_SHORT';
+    else if(S.filter==='movie') okF = c.dataset.type==='MOVIE';
+    const show = okQ && okF;
+    c.classList.toggle('hide', !show);
+    if(show) vis++;
+  });
+  ['hot','airing','fall','winter'].forEach(id=>{
+    const sec = $(id);
+    const any = sec.querySelector('.card:not(.hide)');
+    const empty = sec.querySelector('.empty');
+    if(empty) empty.classList.toggle('show', S.ready && !any && !q && S.filter==='all' ? empty.classList.contains('show') : false);
+    sec.style.display = (any || (!S.ready)) ? '' : (q||S.filter!=='all' ? 'none' : '');
+    if(!any && S.ready && !q && S.filter==='all') sec.style.display='';
+  });
+  $('noRes').classList.toggle('show', S.ready && vis===0 && (q||S.filter!=='all'));
+}
+$('q').addEventListener('input', e=>{ S.query = e.target.value.trim().toLowerCase(); applyFilters(); });
+$('chips').addEventListener('click', e=>{
+  const b = e.target.closest('.chip'); if(!b) return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  b.classList.add('on'); S.filter = b.dataset.f; applyFilters();
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='/' && document.activeElement!==$('q')){ e.preventDefault(); $('q').focus(); }
+});
+
+/* ================= refresh engine ================= */
+async function refresh(manual){
+  if(S.refreshing) return;
+  S.refreshing = true;
+  $('refreshBtn').classList.add('spin');
+  let groups=null, src=null;
+  try{
+    const d = await alFetch();
+    groups = { airing:(d.airing?.media||[]).map(m=>fromAL(m,'airing')),
+               fall:(d.fall?.media||[]).map(m=>fromAL(m,'fall')),
+               winter:(d.winter?.media||[]).map(m=>fromAL(m,'winter')) };
+    src = 'AniList';
+  }catch(err1){
+    try{
+      groups = await jikanFetchAll();
+      src = 'MyAnimeList';
+    }catch(err2){
+      S.refreshing = false;
+      $('refreshBtn').classList.remove('spin');
+      showError();
+      if(manual) toast('المصادر مش متاحة حالياً — هنفضل ن尝试 نوصل كل شوية.', '⚠️');
+      return;
+    }
+  }
+  hideError();
+  const first = !S.ready;
+  const added = mergeAll(groups);
+  S.ready = true;
+  if(S.source && S.source!==src) toast('تم التبديل لمصدر '+src+' بنجاح', '🔄', 'info');
+  S.source = src;
+  renderAll();
+  S.refreshing = false;
+  $('refreshBtn').classList.remove('spin');
+  if(first){
+    toast('تم الاتصال بـ '+src+' — الجدول اتحمّل بالكامل ✅', '📡', 'ok');
+  } else if(added.length){
+    added.slice(0,3).forEach(it=> toast('إعلان جديد 🆕 <b>'+esc(it.title)+'</b> — اتضاف لجدول '+({airing:'العرض الحالي',fall:'خريف 2026',winter:'شتاء 2027'}[it.bucket]), '🎬'));
+    if(added.length>3) toast('و '+ (added.length-3) +' إعلانات جديدة كمان اتضافت!', '➕', 'info');
+  }
+}
+function showError(){
+  $('errbar').classList.add('show');
+  let s = 20;
+  $('errCount').textContent = 'إعادة المحاولة خلال '+s+' ث';
+  clearInterval(S.retryTimer);
+  S.retryTimer = setInterval(()=>{
+    s--; $('errCount').textContent = 'إعادة المحاولة خلال '+s+' ث';
+    if(s<=0){ clearInterval(S.retryTimer); $('errCount').textContent=''; refresh(false); }
+  },1000);
+}
+function hideError(){ clearInterval(S.retryTimer); $('errbar').classList.remove('show'); }
+$('retryBtn').addEventListener('click', ()=>{ hideError(); refresh(true); });
+$('refreshBtn').addEventListener('click', ()=>refresh(true));
+
+/* auto-refresh every 3 minutes + when tab returns */
+setInterval(()=>refresh(false), 180000);
+document.addEventListener('visibilitychange', ()=>{
+  if(!document.hidden && S.ready && Date.now()-(S._lastVis||0) > 120000){ S._lastVis=Date.now(); refresh(false); }
+  if(document.hidden) S._lastVis = Date.now();
+});
+
+/* mobile menu */
+$('menuBtn').addEventListener('click', ()=>$('navLinks').classList.toggle('open'));
+$('navLinks').addEventListener('click', e=>{ if(e.target.tagName==='A') $('navLinks').classList.remove('open'); });
+
+/* ================= init ================= */
+renderAll();            // skeletons
+refresh(true);          // first live load
+</script>
+</body>
+</html>
